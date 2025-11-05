@@ -6,534 +6,556 @@
   <title>Malika — Creative Student & AI Explorer</title>
   <meta name="description" content="Malika — High school student from Kyrgyzstan, living in Astana. Art, languages, photography, and AI."/>
   <style>
-    /* -------------------------
-       Variables & themes
-       ------------------------- */
+    /* ===== Theme variables ===== */
     :root{
-      --bg:#081226;
-      --surface: linear-gradient(135deg,#ffffff06,#ffffff03);
-      --card:#ffffff;
-      --muted: #9aa6b2;
-      --glass: rgba(255,255,255,0.04);
-      --accent-a: #6c5ce7;
-      --accent-b: #4b6cb7;
-      --text: #071029;
-      --soft: rgba(108,92,231,0.12);
-    }
-    [data-theme="light"]{
-      --bg: linear-gradient(180deg,#f5f8ff,#eef2ff);
-      --card:#ffffff;
-      --muted:#5b6470;
-      --glass: rgba(10,10,10,0.03);
-      --text: #0b1220;
-      --soft: rgba(75,108,183,0.08);
+      --bg:#fff7fe;
+      --card: rgba(255,255,255,0.85);
+      --muted:#6b7280;
+      --accent1: #f7b2ff;
+      --accent2: #9ad0ff;
+      --accent3: #d6bef7;
+      --text:#0b1220;
+      --glass: rgba(255,255,255,0.6);
+      --soft-shadow: 0 10px 30px rgba(16,24,40,0.06);
     }
     [data-theme="dark"]{
-      --bg: radial-gradient(800px 300px at 10% 10%, rgba(108,92,231,0.08), transparent), linear-gradient(180deg,#041225,#071129);
-      --card: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      --muted:#9aa6b2;
-      --glass: rgba(255,255,255,0.02);
+      --bg: #030417;
+      --card: rgba(8,12,20,0.65);
+      --muted: #9aa6b2;
+      --accent1: #c3a3ff;
+      --accent2: #79bfff;
+      --accent3: #9c8cf0;
       --text:#eaf4ff;
-      --soft: rgba(108,92,231,0.08);
+      --glass: rgba(255,255,255,0.03);
+      --soft-shadow: 0 18px 50px rgba(2,6,23,0.6);
     }
 
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
-      margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:var(--bg);color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      transition: background .35s, color .35s;
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      transition: background .35s ease, color .35s ease;
       overflow-x:hidden;
     }
 
-    /* -------------------------
-       Top nav
-       ------------------------- */
+    /* Particle canvas behind everything */
+    #bgCanvas{
+      position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    }
+
+    /* Top nav */
     .nav{
-      position:fixed;left:0;right:0;top:0;z-index:60;
+      position:fixed;left:0;right:0;top:0;z-index:50;
       display:flex;align-items:center;justify-content:space-between;padding:12px 20px;
       gap:16px;backdrop-filter: blur(6px);
-      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.36));
+      border-bottom: 1px solid rgba(16,24,40,0.04);
+    }
+    [data-theme="dark"] .nav{
+      background: linear-gradient(180deg, rgba(2,6,23,0.45), rgba(2,6,23,0.22));
       border-bottom: 1px solid rgba(255,255,255,0.03);
     }
     .brand{display:flex;gap:12px;align-items:center}
-    .logo{
-      width:44px;height:44px;border-radius:10px;
-      background:linear-gradient(135deg,var(--accent-a),var(--accent-b));
-      display:grid;place-items:center;color:white;font-weight:800;box-shadow:0 6px 20px rgba(75,108,183,0.12)
-    }
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;color:white;font-weight:800}
     .brand h1{font-size:15px;margin:0}
     .nav-links{display:flex;gap:10px;align-items:center}
     .nav-links a{padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600}
-    .nav-links a:hover{background:var(--glass);color:var(--accent-b)}
-    .menu-toggle{display:none;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .nav-links a:hover{background:var(--glass);color:var(--accent2)}
+    .theme-btn{padding:8px;border-radius:10px;cursor:pointer;border:none;background:transparent;font-size:16px}
 
-    /* -------------------------
-       Hero area
-       ------------------------- */
-    .hero{
-      max-width:1200px;margin:92px auto 20px;display:grid;grid-template-columns:1fr 420px;gap:32px;padding:20px;
-      align-items:center;
-    }
-    @media(max-width:1000px){ .hero{grid-template-columns:1fr; margin-top:110px} .menu-toggle{display:inline-flex} .nav-links{display:none} }
-    .hero-left{padding:8px}
-    .eyebrow{font-size:13px;color:var(--muted);margin-bottom:8px}
-    .nameTitle{font-size:40px;line-height:1.02;margin:6px 0;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));-webkit-background-clip:text;color:transparent;font-weight:800}
-    .lead{font-size:16px;color:var(--muted);margin-bottom:16px}
-    .cta{display:flex;gap:12px;align-items:center}
+    /* Main layout */
+    main{position:relative;z-index:10}
+    .container{max-width:1100px;margin:90px auto 60px;padding:20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+    @media(max-width:980px){ .hero{grid-template-columns:1fr; margin-top:110px} .nav-links{display:none} }
+    .intro-small{font-size:13px;color:var(--muted);margin-bottom:8px}
+    .hero-title{font-size:44px;line-height:1.02;margin:6px 0;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent;font-weight:800}
+    .hero-sub{color:var(--muted);font-size:16px;margin-bottom:16px}
+
+    .cta-row{display:flex;gap:12px;align-items:center}
     .btn{
       padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:700;
-      background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:white;box-shadow:0 10px 30px rgba(75,108,183,0.12)
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:var(--soft-shadow)
     }
-    .btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(0,0,0,0.06)}
-    .badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
 
-    /* profile card */
+    /* Profile card */
     .profile{
-      position:relative;border-radius:18px;padding:18px;overflow:visible;
-      background:var(--card);box-shadow: 0 18px 50px rgba(2,6,23,0.12);transition:transform .25s ease;
-      display:flex;flex-direction:column;align-items:center;gap:12px;
+      background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;
+      box-shadow:var(--soft-shadow);transition:transform .25s ease;
     }
-    .avatar{
-      width:220px;height:220px;border-radius:16px;overflow:hidden;display:grid;place-items:center;cursor:pointer;
-      border:6px solid rgba(255,255,255,0.03);box-shadow:0 10px 40px rgba(2,6,23,0.12);
-      transform-origin:center; transition:transform .3s ease, box-shadow .3s ease;
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    }
+    .avatar{width:220px;height:220px;border-radius:16px;overflow:hidden;display:grid;place-items:center;cursor:pointer;border:6px solid rgba(255,255,255,0.5)}
     .avatar img{width:100%;height:100%;object-fit:cover;display:block}
     .meta h3{margin:6px 0 0 0}
     .meta p{margin:0;color:var(--muted);font-size:13px}
 
-    /* cards grid */
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:26px auto;padding:0 20px}
+    /* Cards grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
     @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:640px){.grid{grid-template-columns:1fr}}
-    .card{padding:18px;border-radius:12px;background:var(--card);box-shadow:0 14px 40px rgba(2,6,23,0.06);transition:transform .28s ease}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--soft-shadow);transition:transform .28s}
     .card:hover{transform:translateY(-8px)}
     .card h4{margin:0 0 8px 0}
-    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
-    /* fun-facts */
-    .facts-list{display:flex;flex-direction:column;gap:10px}
+    /* Fun facts flip cards */
+    .flip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:900px){.flip-grid{grid-template-columns:1fr}}
+    .flip{
+      background:var(--card);border-radius:12px;padding:16px;min-height:100px;perspective:800px;position:relative;
+      box-shadow:var(--soft-shadow);
+    }
+    .flip-inner{transition:transform .6s;transform-style:preserve-3d;position:relative;height:100%}
+    .flip:hover .flip-inner{transform:rotateY(180deg)}
+    .flip-front, .flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:10px}
+    .flip-back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent2)}
 
-    /* contact + socials */
-    .contact{max-width:900px;margin:18px auto;padding:0 20px}
-    .socials{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-    .socials a{padding:10px 12px;border-radius:10px;background:var(--glass);color:var(--muted);font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+    /* Contact & socials */
+    .contact{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .socials{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+    .socials a{display:inline-flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--glass);text-decoration:none;color:var(--muted);font-weight:700}
     .socials a svg{width:18px;height:18px}
 
-    /* footer */
-    footer{padding:20px;text-align:center;color:var(--muted);margin-top:30px}
+    /* Footer */
+    footer{padding:18px;text-align:center;color:var(--muted)}
 
-    /* AI Widget */
-    .ai-floating{position:fixed;right:18px;bottom:18px;width:340px;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(2,6,23,0.35);z-index:80}
-    .ai-top{display:flex;gap:12px;align-items:center;padding:10px 12px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:white}
+    /* AI Friend */
+    .ai-widget{position:fixed;right:18px;bottom:18px;width:340px;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(2,6,23,0.15);z-index:120}
+    .ai-top{display:flex;gap:12px;align-items:center;padding:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
     .ai-body{background:var(--card);height:260px;overflow:auto;padding:12px}
     .ai-input{display:flex;gap:8px;padding:10px;background:var(--glass)}
     .ai-input input{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);outline:none}
     .ai-msg{margin-bottom:8px;padding:8px;border-radius:8px;background:rgba(0,0,0,0.04);color:var(--text)}
-    [data-theme="light"] .ai-msg{background: rgba(10,10,10,0.03)}
-    [data-theme="dark"] .ai-msg{background: rgba(255,255,255,0.02)}
+    [data-theme="dark"] .ai-msg{background: rgba(255,255,255,0.03)}
 
     /* reveal */
-    .reveal{opacity:0;transform:translateY(16px) scale(.995);transition:all .7s cubic-bezier(.2,.9,.25,1)}
+    .reveal{opacity:0;transform:translateY(18px) scale(.995);transition:all .65s cubic-bezier(.2,.9,.25,1)}
     .reveal.visible{opacity:1;transform:none}
 
-    /* small touches */
-    .glow{box-shadow:0 10px 40px var(--soft)}
-    .stat{font-size:28px;font-weight:800}
-    .muted{color:var(--muted)}
-
-    /* mobile adjustments */
-    @media(max-width:600px){
+    /* responsive tweaks */
+    @media(max-width:520px){
       .avatar{width:160px;height:160px}
-      .nameTitle{font-size:28px}
-      .nav{padding:10px}
-      .ai-floating{right:10px;left:10px;width:auto}
+      .hero-title{font-size:28px}
+      .ai-widget{right:10px;left:10px;width:auto}
     }
-
-    /* particle canvas sits behind everything */
-    #bgCanvas{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.25}
-    /* ensure content above */
-    main, .nav, .ai-floating, footer{position:relative;z-index:10}
   </style>
 </head>
-<body data-theme="dark">
-  <!-- particle canvas -->
-  <canvas id="bgCanvas" aria-hidden></canvas>
+<body data-theme="light">
+  <!-- Particles canvas (floating bubbles) -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
-  <!-- nav -->
-  <nav class="nav">
+  <!-- Nav -->
+  <nav class="nav" role="navigation">
     <div class="brand">
       <div class="logo">M</div>
       <div>
-        <h1 style="font-size:14px;margin:0">Malika</h1>
+        <h1 style="margin:0">Malika</h1>
         <div style="font-size:12px;color:var(--muted)">Kyrgyzstan • Astana</div>
       </div>
     </div>
 
     <div style="display:flex;gap:12px;align-items:center">
-      <div class="nav-links" role="navigation" aria-label="Main navigation">
+      <div class="nav-links" role="navigation" aria-label="main nav">
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#skills">Interests</a>
+        <a href="#interests">Interests</a>
         <a href="#contact">Contact</a>
       </div>
-      <button class="menu-toggle" id="menuBtn" aria-label="Open menu">☰</button>
-      <button class="menu-toggle" id="themeBtn" aria-label="Toggle theme">☀️</button>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
     </div>
   </nav>
 
   <main>
-    <!-- HERO -->
-    <section class="hero" id="home" aria-labelledby="introTitle">
-      <div class="hero-left">
-        <div class="eyebrow reveal">Hello — I'm a high school student exploring art, languages & AI.</div>
-        <div id="introTitle" class="nameTitle reveal">Malika — curious & creative</div>
-        <p class="lead reveal">Originally from Kyrgyzstan, currently studying in Astana. I enjoy drawing, photography, languages, and experimenting with AI to make learning more fun.</p>
+    <div class="container" id="home">
+      <section class="hero">
+        <div>
+          <div class="intro-small reveal">Hello — I'm a high school student exploring art, languages & AI.</div>
+          <h2 class="hero-title reveal" id="heroName">Malika — curious & creative</h2>
+          <p class="hero-sub reveal">From Kyrgyzstan, currently studying in Astana. I love painting landscapes, photography, and experimenting with friendly AI tools that help learning.</p>
 
-        <div class="cta reveal">
-          <button class="btn" id="openAI">Chat with AI Friend</button>
-          <button class="btn ghost" onclick="alert('Download placeholder — add resume link')">Download CV</button>
+          <div class="cta-row reveal">
+            <button class="btn" id="openAI">Chat with Mila (AI Friend)</button>
+            <button class="btn ghost" onclick="alert('Resume placeholder — add your resume link')">Resume</button>
+          </div>
+
+          <div class="badges reveal" style="margin-top:14px">
+            <span style="padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:700;color:var(--muted)">High School Student</span>
+            <span style="padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:700;color:var(--muted)">AI & Design</span>
+            <span style="padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:700;color:var(--muted)">Photography</span>
+          </div>
+
+          <blockquote style="margin-top:18px;font-style:italic;color:var(--muted)" class="reveal">“Dream big, stay kind, and let your curiosity guide you.” — Malika ✨</blockquote>
         </div>
 
-        <div class="badges reveal" aria-hidden>
-          <div class="chip" style="padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:700;color:var(--muted)">High School Student</div>
-          <div class="chip" style="padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:700;color:var(--muted)">AI & Design</div>
-        </div>
-      </div>
+        <aside class="profile reveal" id="profileCard">
+          <div class="avatar" id="avatar" title="Click to regenerate portrait">
+            <!-- soft digital-art style avatar (safe generative placeholder) -->
+            <img id="avatarImg" src="https://api.dicebear.com/6.x/adventurer/svg?seed=malika-dreamy" alt="AI-style portrait of Malika">
+          </div>
 
-      <aside class="profile reveal profile" id="profileCard" aria-label="Profile card">
-        <div class="avatar" id="avatar" title="Click to regenerate portrait">
-          <!-- AI-generated avatar placeholder (DiceBear) - harmless generative avatar -->
-          <img id="avatarImg" src="https://api.dicebear.com/6.x/adventurer/svg?seed=malika-asia" alt="AI generated portrait of Malika">
-        </div>
-        <div class="meta center">
-          <h3 id="metaName">Malika</h3>
-          <p id="metaLoc" class="muted">From Kyrgyzstan • Lives in Astana</p>
-          <div class="socials" style="margin-top:10px">
-            <a id="ig" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16 11.37a4 4 0 1 1-7.9 1.7 4 4 0 0 1 7.9-1.7z"/><path d="M17.5 6.5h.01"/></svg>
-            </a>
-            <a id="tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18a4 4 0 0 0 4-4V6h3" /><path d="M9 18V6"/></svg>
-            </a>
-            <a id="tg" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2L11 13"/></svg>
-            </a>
+          <div class="meta center">
+            <h3 id="metaName">Malika</h3>
+            <p id="metaLoc" class="muted">From Kyrgyzstan • Lives in Astana</p>
+
+            <div class="socials" style="margin-top:10px">
+              <a href="https://instagram.com/baktybekov_naaa" target="_blank" rel="noopener noreferrer" title="Instagram">Instagram
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16 11.37a4 4 0 1 1-7.9 1.7 4 4 0 0 1 7.9-1.7z"/><path d="M17.5 6.5h.01"/></svg>
+              </a>
+
+              <a href="https://www.tiktok.com/@baktybek_ovasss" target="_blank" rel="noopener noreferrer" title="TikTok">TikTok
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18a4 4 0 0 0 4-4V6h3" /><path d="M9 18V6"/></svg>
+              </a>
+
+              <a href="https://t.me/TTmkyLVU" target="_blank" rel="noopener noreferrer" title="Telegram">Telegram
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 2L11 13"/></svg>
+              </a>
+            </div>
+
+            <div style="margin-top:10px;font-size:13px;color:var(--muted)">WhatsApp: <a href="https://wa.me/77071237706" target="_blank" rel="noopener noreferrer">+7 707 123 7706</a></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- GRID: About / Interests / Fun facts -->
+      <section class="grid" aria-label="main cards">
+        <article class="card reveal" id="about">
+          <h4>About Malika</h4>
+          <p class="muted">Hello! I'm Malika — a friendly, curious high school student originally from Kyrgyzstan. I currently live in Astana and enjoy mixing creativity with technology.</p>
+          <p style="margin-top:10px">I spend my free time painting landscapes, taking photos, learning new languages, and exploring how AI can make studying more exciting. I also love helping classmates and sharing things I learn online.</p>
+        </article>
+
+        <article class="card reveal" id="interests">
+          <h4>Interests & Skills</h4>
+          <p class="muted">Things I enjoy and am learning:</p>
+          <div class="chips">
+            <span class="chip">Drawing & Painting</span>
+            <span class="chip">Photography</span>
+            <span class="chip">English & Russian</span>
+            <span class="chip">Creative Writing</span>
+            <span class="chip">Beginner Coding</span>
+            <span class="chip">AI Experiments</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h4>Fun Facts</h4>
+          <div style="margin-top:10px">
+            <div><strong>🌍</strong> Kyrgyzstan is known as the “Land of Heavenly Mountains”.</div>
+            <div style="margin-top:6px"><strong>🎨</strong> I often use travel photos as inspiration for my paintings.</div>
+            <div style="margin-top:6px"><strong>📚</strong> Favorite study ritual: a warm drink, soft music, and 30 minutes of focused practice.</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Flip cards (extra attractive info) -->
+      <section style="margin-top:18px" class="reveal">
+        <h4 style="margin-bottom:12px">More about me</h4>
+        <div class="flip-grid">
+          <div class="flip">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <h5>Goal</h5>
+                <p class="muted">Study design & technology to build learning tools.</p>
+              </div>
+              <div class="flip-back">Create friendly tools that help other students learn faster ✨</div>
+            </div>
+          </div>
+
+          <div class="flip">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <h5>Languages</h5>
+                <p class="muted">Kyrgyz (native), Russian, English (learning)</p>
+              </div>
+              <div class="flip-back">I enjoy switching between languages and reading books in different tongues.</div>
+            </div>
+          </div>
+
+          <div class="flip">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <h5>Achievements</h5>
+                <p class="muted">School art exhibitions & local photo contest participant</p>
+              </div>
+              <div class="flip-back">Working on a small AI-assisted study planner prototype 💡</div>
+            </div>
           </div>
         </div>
-      </aside>
-    </section>
+      </section>
 
-    <!-- GRID CARDS -->
-    <section class="grid" aria-label="Main sections">
-      <article class="card reveal" id="about">
-        <h4>About Me</h4>
-        <p class="muted">Hi — I'm Malika, a high school student who loves exploring creativity, photography, languages, and learning about AI. I dream of making tools that help others learn better.</p>
-        <div style="margin-top:12px" class="chips">
-          <span class="chip">Art & Design</span>
-          <span class="chip">Languages</span>
-          <span class="chip">Photography</span>
+      <!-- Contact -->
+      <section id="contact" class="contact reveal" style="margin-top:22px">
+        <div class="card" style="text-align:center">
+          <h4>Contact & Socials</h4>
+          <p class="muted">You can reach me at:</p>
+          <p style="margin-top:8px"><strong>Email:</strong> <a href="mailto:malika@example.com">malika@example.com</a></p>
+          <div class="socials">
+            <a href="https://instagram.com/baktybekov_naaa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@baktybek_ovasss" target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://t.me/TTmkyLVU" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://wa.me/77071237706" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
         </div>
-      </article>
-
-      <article class="card reveal" id="skills">
-        <h4>Interests & Skills</h4>
-        <p class="muted">Things I like to practice and learn:</p>
-        <div style="margin-top:12px" class="chips">
-          <span class="chip">Drawing</span>
-          <span class="chip">Basic Coding</span>
-          <span class="chip">AI experiments</span>
-          <span class="chip">Writing</span>
-        </div>
-      </article>
-
-      <article class="card reveal">
-        <h4>Fun Facts</h4>
-        <div class="facts-list" style="margin-top:8px">
-          <div>🌍 Kyrgyzstan is known as the “Land of Heavenly Mountains”.</div>
-          <div>🎨 I love painting landscapes inspired by travel photos.</div>
-          <div>🤖 I enjoy exploring how AI can help with study and creativity.</div>
-        </div>
-      </article>
-    </section>
-
-    <!-- contact -->
-    <section id="contact" class="contact reveal">
-      <div class="card">
-        <h4>Contact</h4>
-        <p class="muted">Email: <a id="email" href="mailto:malika@example.com">malika@example.com</a></p>
-        <p class="muted">Socials: update links to your profiles below.</p>
-        <div style="margin-top:12px" class="socials">
-          <a href="#" id="igShort">Instagram</a>
-          <a href="#" id="ttShort">TikTok</a>
-          <a href="#" id="tgShort">Telegram</a>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <div class="muted">Made with ❤️ by Malika — © <span id="year"></span></div>
+    <div class="muted">Made with ❤️ by Malika • © <span id="year"></span></div>
   </footer>
 
-  <!-- AI friend -->
-  <div class="ai-floating" id="aiBox" aria-hidden="false">
+  <!-- AI Friend widget -->
+  <div class="ai-widget" id="aiWidget" role="dialog" aria-label="AI friend">
     <div class="ai-top">
-      <img id="aiAvatar" src="https://api.dicebear.com/6.x/pixel-art/svg?seed=ai-friend" alt="ai" style="width:40px;height:40px;border-radius:999px">
+      <img id="aiAvatar" src="https://api.dicebear.com/6.x/pixel-art/svg?seed=ai-mila" alt="Mila" style="width:44px;height:44px;border-radius:999px">
       <div style="flex:1">
-        <div style="font-weight:700">AI Friend</div>
-        <div style="font-size:12px;opacity:.9">Friendly helper — say hi!</div>
+        <div style="font-weight:700">Mila — AI Friend</div>
+        <div style="font-size:12px;opacity:.95">Friendly helper — say hi!</div>
       </div>
-      <button id="aiClose" style="background:transparent;border:none;color:white;font-size:16px;cursor:pointer">✕</button>
+      <button id="aiClose" style="background:transparent;border:none;color:white;font-size:18px;cursor:pointer">✕</button>
     </div>
 
-    <div class="ai-body" id="aiBody" role="log" aria-live="polite">
+    <div class="ai-body" id="aiBody" aria-live="polite">
       <div id="aiMessages">
-        <div class="ai-msg"><strong>AI:</strong> Hi! I'm your friendly AI. Ask me to 'remember my name' or just say hello 🙂</div>
+        <div class="ai-msg"><strong>Mila:</strong> Hi Malika! I'm Mila — your friendly AI. Ask me to remember your name, or say "study tips".</div>
       </div>
     </div>
 
     <div class="ai-input">
-      <input id="aiInput" placeholder="Type a message..." aria-label="AI message input" />
-      <button class="btn" id="aiSend" style="padding:8px 12px">Send</button>
+      <input id="aiInput" placeholder="Type a message..." aria-label="AI input" />
+      <button class="btn" id="aiSend">Send</button>
     </div>
   </div>
 
   <script>
-    // ---------------------
-    // Basic setup & theme
-    // ---------------------
-    document.getElementById('year').textContent = new Date().getFullYear();
-
+    /*****************************
+      Theme (dark/light) toggle
+    *****************************/
     const root = document.body;
-    const themeBtn = document.getElementById('themeBtn');
-    const saved = localStorage.getItem('malika_theme') || 'dark';
-    root.setAttribute('data-theme', saved);
-    themeBtn.textContent = saved === 'dark' ? '☀️' : '🌙';
-    themeBtn.addEventListener('click', () => {
+    const toggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('malika_theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    toggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    toggle.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       localStorage.setItem('malika_theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+      toggle.textContent = next === 'dark' ? '☀️' : '🌙';
     });
 
-    // ---------------------
-    // Mobile menu
-    // ---------------------
-    const menuBtn = document.getElementById('menuBtn');
-    menuBtn && menuBtn.addEventListener('click', ()=>{
-      const navLinks = document.querySelector('.nav-links');
-      if(navLinks.style.display === 'flex') navLinks.style.display = 'none'; else navLinks.style.display = 'flex';
-    });
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    // ---------------------
-    // Scroll reveal
-    // ---------------------
+    /*****************************
+      Reveal on scroll
+    *****************************/
     const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(ent=>{
-        if(ent.isIntersecting){ ent.target.classList.add('visible'); io.unobserve(ent.target); }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
       });
     }, {threshold:0.12});
-    reveals.forEach(r=>io.observe(r));
+    reveals.forEach(r => io.observe(r));
 
-    // ---------------------
-    // Avatar tilt & regen
-    // ---------------------
+    /*****************************
+      Avatar tilt + regenerate
+    *****************************/
     const avatar = document.getElementById('avatar');
     const avatarImg = document.getElementById('avatarImg');
-    avatar.addEventListener('mousemove', (e)=>{
+    avatar.addEventListener('mousemove', (ev)=>{
       const rect = avatar.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      avatar.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*6}deg) translateZ(8px)`;
+      const x = (ev.clientX - rect.left) / rect.width - 0.5;
+      const y = (ev.clientY - rect.top) / rect.height - 0.5;
+      avatar.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${ -y*6 }deg) translateZ(6px)`;
     });
     avatar.addEventListener('mouseleave', ()=> avatar.style.transform = 'translateZ(0)');
-    avatar.addEventListener('click', ()=> {
-      const seeds = ['malika-asia','gentle-breeze','sakura-dawn','soft-lens','violet-smile','malika-art'];
+
+    avatar.addEventListener('click', () => {
+      // soft digital-art seeds for variety
+      const seeds = ['malika-dreamy','malika-soft','sakura-girl','pastel-smile','luminous-malice','gentle-breeze'];
       const seed = seeds[Math.floor(Math.random()*seeds.length)] + '-' + Math.floor(Math.random()*999);
       avatarImg.src = `https://api.dicebear.com/6.x/adventurer/svg?seed=${encodeURIComponent(seed)}`;
-      // small pulse
-      avatar.animate([{transform:'scale(1)'},{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:350});
+      avatar.animate([{transform:'scale(1)'},{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:360});
     });
 
-    // ---------------------
-    // Parallax mouse on hero card
-    // ---------------------
-    const hero = document.querySelector('.hero');
-    const profileCard = document.getElementById('profileCard');
-    hero && hero.addEventListener('mousemove', (e)=>{
-      const rect = hero.getBoundingClientRect();
-      const x = (e.clientX - rect.left)/rect.width - 0.5;
-      const y = (e.clientY - rect.top)/rect.height - 0.5;
-      profileCard.style.transform = `translateZ(0) rotateY(${x*6}deg) rotateX(${-y*3}deg)`;
-    });
-    hero && hero.addEventListener('mouseleave', ()=> profileCard.style.transform = 'translateZ(0)');
-
-    // ---------------------
-    // AI friend - local simple memory
-    // ---------------------
-    const aiBox = document.getElementById('aiBox');
-    const aiBody = document.getElementById('aiBody');
+    /*****************************
+      AI Friend (local simple memory)
+    *****************************/
+    const aiWidget = document.getElementById('aiWidget');
     const aiMessages = document.getElementById('aiMessages');
     const aiInput = document.getElementById('aiInput');
     const aiSend = document.getElementById('aiSend');
     const aiClose = document.getElementById('aiClose');
 
-    // show/hide
-    document.getElementById('openAI').addEventListener('click', ()=> { aiBox.style.transform = 'translateY(0)'; aiInput.focus(); appendAI("Hi! I'm your AI friend — what's your name?");});
-    aiClose.addEventListener('click', ()=> aiBox.style.transform = 'translateY(18px)');
+    // open action
+    document.getElementById('openAI').addEventListener('click', () => {
+      aiWidget.style.transform = 'translateY(0)';
+      aiInput.focus();
+      appendAI("Hi! I'm Mila — your friendly AI. Tell me your name with 'My name is ...' and I'll remember it for this browser.");
+    });
 
-    // memory
-    const memory = { name: localStorage.getItem('malika_name') || null };
-    if(memory.name){
-      document.getElementById('metaName').textContent = memory.name;
-      document.getElementById('introTitle').textContent = `${memory.name} — curious & creative`;
-    }
+    aiClose.addEventListener('click', ()=> aiWidget.style.transform = 'translateY(18px)');
 
     function appendUser(msg){
-      const d = document.createElement('div'); d.className='ai-msg'; d.innerHTML = `<strong>You:</strong> ${escapeHtml(msg)}`; aiMessages.appendChild(d); aiBody.scrollTop = aiBody.scrollHeight;
+      const d = document.createElement('div'); d.className = 'ai-msg'; d.innerHTML = `<strong>You:</strong> ${escapeHtml(msg)}`; aiMessages.appendChild(d); aiMessages.parentNode.scrollTop = aiMessages.parentNode.scrollHeight;
     }
     function appendAI(msg){
-      const d = document.createElement('div'); d.className='ai-msg'; d.innerHTML = `<strong>AI:</strong> ${escapeHtml(msg)}`; aiMessages.appendChild(d); aiBody.scrollTop = aiBody.scrollHeight;
+      const d = document.createElement('div'); d.className = 'ai-msg'; d.innerHTML = `<strong>Mila:</strong> ${escapeHtml(msg)}`; aiMessages.appendChild(d); aiMessages.parentNode.scrollTop = aiMessages.parentNode.scrollHeight;
     }
-    function typingThen(msg,delay=700){
-      const t = document.createElement('div'); t.className='ai-msg'; t.innerHTML = `<strong>AI:</strong> <em>typing...</em>`; aiMessages.appendChild(t); aiBody.scrollTop = aiBody.scrollHeight;
+    function typingThen(msg, delay=800){
+      const t = document.createElement('div'); t.className='ai-msg'; t.innerHTML = `<strong>Mila:</strong> <em>typing...</em>`; aiMessages.appendChild(t); aiMessages.parentNode.scrollTop = aiMessages.parentNode.scrollHeight;
       setTimeout(()=>{ t.remove(); appendAI(msg); }, delay + Math.random()*500);
     }
     function escapeHtml(str){ return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
     aiSend.addEventListener('click', handleAI);
-    aiInput.addEventListener('keypress', (e)=>{ if(e.key === 'Enter') handleAI(); });
+    aiInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') handleAI(); });
 
-    function handleAI(){
-      const txt = aiInput.value.trim(); if(!txt) return; appendUser(txt); aiInput.value='';
-      const low = txt.toLowerCase();
-
-      // commands
-      if(low.startsWith('my name is ') || low.startsWith('remember my name is ')){
-        let name = txt.split(' ').slice(-1)[0] || txt.replace(/my name is /i,'').trim();
-        memory.name = name;
-        localStorage.setItem('malika_name', name);
-        typingThen(`Nice to meet you, ${name}! I'll remember your name in this browser.`, 900);
-        document.getElementById('metaName').textContent = name;
-        document.getElementById('introTitle').textContent = `${name} — curious & creative`;
-        return;
-      }
-      if(low.includes('what is my name') || low.includes('do you remember')){
-        if(memory.name) typingThen(`Yes — your name is ${memory.name}. 😊`, 700);
-        else typingThen("I don't know your name yet — tell me 'My name is ...' and I'll remember.", 700);
-        return;
-      }
-      // quick topics
-      if(low.includes('kyrgyzstan')) { typingThen("Kyrgyzstan is full of mountains, culture and beautiful lakes — very inspiring!"); return; }
-      if(low.includes('astana')) { typingThen("Astana is a modern city — must be interesting living there!"); return; }
-      if(low.includes('avatar') || low.includes('photo')) { typingThen("Click your avatar to regenerate a different AI-style portrait. Try it!"); return; }
-      if(low.includes('ai') || low.includes('artificial intelligence')) { typingThen("AI can help with learning, idea generation, and creativity. Ask me for study tips!"); return; }
-      if(low.includes('bye')||low.includes('goodbye')){ typingThen("Goodbye! Come back anytime 😊"); return; }
-
-      // fallback
-      typingThen("That's interesting — tell me more, or ask me to 'remember my name' or say 'what do you know about Kyrgyzstan'!", 900);
+    // memory: store name
+    const memory = { name: localStorage.getItem('malika_name') || null };
+    if(memory.name){
+      document.getElementById('metaName').textContent = memory.name;
+      document.getElementById('heroName').textContent = `${memory.name} — curious & creative`;
     }
 
-    // ---------------------
-    // small UX helpers
-    // ---------------------
-    document.addEventListener('keydown', (e)=>{ if(e.key === '/') { e.preventDefault(); aiInput.focus(); } });
+    function handleAI(){
+      const txt = aiInput.value.trim(); if(!txt) return;
+      appendUser(txt); aiInput.value = '';
+      const low = txt.toLowerCase();
 
-    // ---------------------
-    // Particle background (simple)
-    // ---------------------
+      // user sets name
+      if(low.startsWith('my name is ') || low.startsWith('remember my name is ')){
+        let name = txt.replace(/^(my name is |remember my name is )/i,'').trim();
+        if(name){
+          memory.name = name;
+          localStorage.setItem('malika_name', name);
+          typingThen(`Lovely! I'll remember your name as ${name} on this browser. 😊`);
+          document.getElementById('metaName').textContent = name;
+          document.getElementById('heroName').textContent = `${name} — curious & creative`;
+        } else typingThen("I didn't catch a name — try 'My name is Malika'.");
+        return;
+      }
+
+      if(low.includes('what is my name') || low.includes('do you remember')){
+        if(memory.name) typingThen(`Yes — your name is ${memory.name}! 🌸`);
+        else typingThen("I don't know your name yet — say 'My name is ...' and I'll remember it.");
+        return;
+      }
+
+      // helpful replies
+      if(low.includes('kyrgyzstan')) { typingThen("Kyrgyzstan has beautiful mountains and lakes — such a rich culture!"); return; }
+      if(low.includes('astana')) { typingThen("Astana is a lively city — perfect for learning new things!"); return; }
+      if(low.includes('study tips')) { typingThen("Try short focused sessions (25 min), take notes by hand, and explain what you learned to someone else — teaching helps memory!"); return; }
+      if(low.includes('avatar') || low.includes('picture')) { typingThen("Click your avatar to regenerate a cute AI-style portrait. Try it!"); return; }
+      if(low.includes('bye') || low.includes('goodbye')) { typingThen("Bye! Come back anytime — I'll be here to chat 😊"); return; }
+
+      // default
+      typingThen("That's interesting! Tell me more, or ask me for 'study tips', 'fun facts', or 'what do you know about Kyrgyzstan'.");
+    }
+
+    // focus AI input with "/" key
+    document.addEventListener('keydown', (e)=> { if(e.key === '/') { e.preventDefault(); aiInput.focus(); } });
+
+    /*****************************
+      Floating bubble particles (colorful)
+    *****************************/
     (function(){
       const canvas = document.getElementById('bgCanvas');
       const ctx = canvas.getContext('2d');
-      let dpi = window.devicePixelRatio || 1;
-      function resize(){ canvas.width = innerWidth * dpi; canvas.height = innerHeight * dpi; canvas.style.width = innerWidth+'px'; canvas.style.height = innerHeight+'px'; ctx.scale(dpi,dpi); }
+      let width = innerWidth, height = innerHeight, DPR = Math.max(1, devicePixelRatio || 1);
+      function resize(){ width = innerWidth; height = innerHeight; canvas.width = width * DPR; canvas.height = height * DPR; canvas.style.width = width+'px'; canvas.style.height = height+'px'; ctx.setTransform(DPR,0,0,DPR,0,0); }
       resize(); window.addEventListener('resize', resize);
 
-      const particles = [];
-      const count = Math.max(40, Math.floor(window.innerWidth/30));
+      // bubbles
+      const colors = [
+        'rgba(247,178,255,0.18)',
+        'rgba(154,208,255,0.16)',
+        'rgba(214,190,247,0.14)',
+        'rgba(255,233,200,0.12)'
+      ];
+      const bubbles = [];
+      const count = Math.max(30, Math.floor(width/36));
+
       for(let i=0;i<count;i++){
-        particles.push({
-          x: Math.random()*innerWidth,
-          y: Math.random()*innerHeight,
-          r: 0.6 + Math.random()*2.2,
-          vx: (Math.random()-0.5)*0.3,
-          vy: (Math.random()-0.5)*0.3,
-          hue: 220 + Math.random()*60
+        bubbles.push({
+          x: Math.random()*width,
+          y: Math.random()*height,
+          r: 6 + Math.random()*36,
+          vx: (Math.random()-0.5)*0.25,
+          vy: (Math.random()-0.5)*0.25,
+          hue: colors[Math.floor(Math.random()*colors.length)],
+          sway: Math.random()*1.5
         });
       }
-      function tick(){
-        ctx.clearRect(0,0,innerWidth,innerHeight);
-        for(let p of particles){
-          p.x += p.vx; p.y += p.vy;
-          if(p.x < -10) p.x = innerWidth+10;
-          if(p.x > innerWidth+10) p.x = -10;
-          if(p.y < -10) p.y = innerHeight+10;
-          if(p.y > innerHeight+10) p.y = -10;
+
+      // subtle parallax based on mouse
+      let mouseX = width/2, mouseY = height/2;
+      window.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+
+      function draw(){
+        ctx.clearRect(0,0,width,height);
+        for(const b of bubbles){
+          b.x += b.vx + (mouseX - width/2) * 0.0002 * b.sway;
+          b.y += b.vy + (mouseY - height/2) * 0.0002 * b.sway;
+
+          // wrap
+          if(b.x < -50) b.x = width + 50;
+          if(b.x > width + 50) b.x = -50;
+          if(b.y < -50) b.y = height + 50;
+          if(b.y > height + 50) b.y = -50;
+
+          // radial gradient for soft bubble
+          const g = ctx.createRadialGradient(b.x, b.y, b.r*0.2, b.x, b.y, b.r);
+          g.addColorStop(0, b.hue.replace(/,\s*[\d.]+\)$/, ',0.95)'));
+          g.addColorStop(0.6, b.hue.replace(/,\s*[\d.]+\)$/, ',0.45)'));
+          g.addColorStop(1, b.hue.replace(/,\s*[\d.]+\)$/, ',0.02)'));
 
           ctx.beginPath();
-          ctx.fillStyle = `hsla(${p.hue},70%,60%,0.12)`;
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+          ctx.fillStyle = g;
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI*2);
           ctx.fill();
         }
-        requestAnimationFrame(tick);
+        requestAnimationFrame(draw);
       }
-      tick();
+      draw();
     })();
 
-    // ---------------------
-    // Smooth anchor scroll
-    // ---------------------
+    /*****************************
+      Smooth anchor scroll
+    *****************************/
     document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click',(e)=>{
-        const href = a.getAttribute('href');
-        if(href === '#') return;
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href'); if(!href || href === '#') return;
         const el = document.querySelector(href);
-        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
       });
     });
 
-    // ---------------------
-    // Small micro animations
-    // ---------------------
-    setInterval(()=> {
-      document.querySelectorAll('.card').forEach((c,i)=> {
-        c.animate([{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}], {duration:3000 + i*100,iterations:1});
-      });
-    }, 4000);
-
-    // ---------------------
-    // Replace social placeholders (update to your URLs)
-    // ---------------------
-    document.getElementById('ig').href = 'https://instagram.com/malika_official';
-    document.getElementById('tt').href = 'https://www.tiktok.com/@malika_official';
-    document.getElementById('tg').href = 'https://t.me/malika';
-    document.getElementById('igShort').href = document.getElementById('ig').href;
-    document.getElementById('ttShort').href = document.getElementById('tt').href;
-    document.getElementById('tgShort').href = document.getElementById('tg').href;
-    document.getElementById('email').href = 'mailto:malika@example.com';
-    document.getElementById('igShort').textContent = 'Instagram';
-    document.getElementById('ttShort').textContent = 'TikTok';
-    document.getElementById('tgShort').textContent = 'Telegram';
-
-    // tiny accessibility: hide AI when clicking outside
-    document.addEventListener('click', (e)=> {
-      const ai = document.getElementById('aiBox');
-      if(ai && !ai.contains(e.target) && !document.getElementById('openAI').contains(e.target)){
-        ai.style.transform = 'translateY(18px)';
-      }
+    /*****************************
+      Small interactive micro-animations
+    *****************************/
+    // hero card parallax
+    const profile = document.getElementById('profileCard');
+    document.querySelector('.hero').addEventListener('mousemove', (e)=>{
+      const rect = document.querySelector('.hero').getBoundingClientRect();
+      const x = (e.clientX - rect.left)/rect.width - 0.5;
+      const y = (e.clientY - rect.top)/rect.height - 0.5;
+      profile.style.transform = `translateZ(0) rotateY(${x*6}deg) rotateX(${-y*3}deg)`;
     });
+    document.querySelector('.hero').addEventListener('mouseleave', ()=> profile.style.transform = 'translateZ(0)');
 
-    // initial reveal trigger for some elements to animate
+    // initial small reveal
     window.addEventListener('load', ()=> {
-      document.querySelectorAll('.reveal').forEach((el,i)=> {
-        setTimeout(()=> el.classList.add('visible'), 120 + i*120);
-      });
+      document.querySelectorAll('.reveal').forEach((el,i)=> setTimeout(()=> el.classList.add('visible'), 120 + i*80));
     });
   </script>
 </body>
 </html>
+
 
