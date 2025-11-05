@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Malika — Student, Creator & Learner</title>
+  <meta name="description" content="Malika — High school student from Kyrgyzstan, living in Astana. Creative, curious, and exploring AI & design."/>
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent-1: #6c5ce7;
+      --accent-2: #4b6cb7;
+      --glass: rgba(255,255,255,0.6);
+      --glow: rgba(108,92,231,0.18);
+      --text: #0f172a;
+    }
+    [data-theme="dark"]{
+      --bg: #071129;
+      --card: #071829;
+      --muted: #9aa6b2;
+      --accent-1: #c084fc;
+      --accent-2: #7c99f2;
+      --glass: rgba(255,255,255,0.03);
+      --glow: rgba(200,148,255,0.06);
+      --text: #e6eef8;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 400px at 10% 10%, var(--glow), transparent),
+                  linear-gradient(180deg,var(--bg),var(--bg));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      transition: background .35s, color .35s;
+      padding-bottom:80px;
+    }
+
+    /* NAV */
+    .navbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 26px;
+    }
+    [data-theme="dark"] .navbar{
+      background: linear-gradient(180deg, rgba(7,24,41,0.6), rgba(7,24,41,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo {
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));
+      box-shadow: 0 6px 18px rgba(75,108,183,0.14), 0 1px 0 rgba(255,255,255,0.04) inset;
+      display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;
+    }
+    .brand h3{font-size:16px}
+    .nav-links{display:flex;gap:14px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600}
+    .nav-links a:hover{color:var(--accent-2);background:var(--glass)}
+    .theme-toggle{
+      background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px;border-radius:10px;cursor:pointer;
+    }
+    [data-theme="dark"] .theme-toggle{border:1px solid rgba(255,255,255,0.06)}
+
+    /* HEADER / HERO */
+    header.hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:36px;
+      align-items:center;
+      padding:56px 26px;
+      max-width:1100px;margin:28px auto;
+    }
+    @media (max-width:900px){ header.hero{grid-template-columns:1fr; padding:36px 20px} }
+
+    .hero-left{
+      padding:18px;
+    }
+    .intro {
+      font-size:14px;
+      color:var(--muted);
+      letter-spacing:0.6px;margin-bottom:12px;
+    }
+    .title{
+      font-size:38px;line-height:1.02;margin-bottom:12px;
+      background: linear-gradient(90deg,var(--accent-1),var(--accent-2));
+      -webkit-background-clip:text;color:transparent;font-weight:800;
+    }
+    .subtitle{font-size:16px;color:var(--muted);margin-bottom:18px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn {
+      display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;
+      background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;font-weight:700;border:none;cursor:pointer;
+      box-shadow: 0 8px 22px rgba(75,108,183,0.12);
+    }
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text);font-weight:700}
+    [data-theme="dark"] .btn.ghost{border:1px solid rgba(255,255,255,0.06)}
+
+    .badge {
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:600;color:var(--muted);
+    }
+
+    /* HERO RIGHT - CARD with avatar */
+    .profile-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.28));
+      border-radius:18px;padding:20px;border:1px solid rgba(0,0,0,0.04);
+      box-shadow: 0 18px 50px rgba(42,60,120,0.08);
+      display:flex;gap:14px;align-items:center;flex-direction:column;
+      transform-style: preserve-3d; transition: transform .35s ease;
+    }
+    [data-theme="dark"] .profile-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow: 0 14px 44px rgba(0,0,0,0.4);
+    }
+    .avatar-wrap{width:220px;height:220px;border-radius:16px;overflow:hidden;display:grid;place-items:center;position:relative;
+      transform: translateZ(0); transition: transform .5s cubic-bezier(.2,.9,.3,1);}
+    .avatar-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .profile-meta{width:100%;text-align:center}
+    .profile-meta h4{margin:8px 0 4px 0;font-size:20px}
+    .profile-meta p{color:var(--muted);font-size:13px;margin-bottom:10px}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px auto;max-width:1100px;padding:0 26px}
+    @media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.cards{grid-template-columns:1fr}}
+    .card{
+      background:var(--card);border-radius:12px;padding:18px;border:1px solid rgba(0,0,0,0.04);
+      transition: transform .35s ease, box-shadow .35s ease;
+      box-shadow: 0 8px 30px rgba(50,70,120,0.05);
+    }
+    [data-theme="dark"] .card{border:1px solid rgba(255,255,255,0.03); box-shadow: 0 8px 30px rgba(0,0,0,0.45)}
+    .card:hover{transform: translateY(-6px); box-shadow: 0 20px 60px rgba(50,70,120,0.12);}
+
+    .card h3{font-size:16px;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:14px}
+
+    /* Interests list */
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600}
+
+    /* Fun facts */
+    .facts-list{display:flex;flex-direction:column;gap:14px}
+
+    /* Social bar bottom */
+    .socials{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:var(--glass);text-decoration:none;color:var(--muted);font-weight:700}
+    .socials a svg{width:18px;height:18px;display:block}
+
+    /* AI widget */
+    .ai-widget{
+      position:fixed;right:20px;bottom:18px;width:340px;border-radius:14px;overflow:hidden;
+      box-shadow: 0 30px 70px rgba(2,6,23,0.3);
+      z-index:120;transition: transform .25s ease;
+    }
+    .ai-top{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));padding:12px;color:white;display:flex;align-items:center;gap:10px}
+    .ai-top img{width:36px;height:36px;border-radius:999px;object-fit:cover;border:2px solid rgba(255,255,255,0.15)}
+    .ai-body{background:var(--card);padding:12px;height:240px;overflow:auto}
+    .ai-input{display:flex;gap:8px;padding:12px;background:var(--glass)}
+    .ai-input input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);outline:none}
+    [data-theme="dark"] .ai-input input{border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+    .ai-msg{margin-bottom:8px;padding:8px;border-radius:8px;background:rgba(0,0,0,0.04);color:var(--text)}
+    [data-theme="dark"] .ai-msg{background: rgba(255,255,255,0.03)}
+
+    /* Footer */
+    footer{margin-top:40px;padding:18px 26px;background:transparent;text-align:center;color:var(--muted)}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+
+    /* reveal animation */
+    .reveal{opacity:0; transform: translateY(18px) scale(.995); transition: all .65s cubic-bezier(.2,.9,.25,1)}
+    .reveal.visible{opacity:1; transform: translateY(0) scale(1)}
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" role="navigation">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h3 style="margin:0">Malika</h3>
+        <div style="font-size:12px;color:var(--muted)">Kyrgyzstan → Astana</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="nav-links" aria-hidden>
+        <a href="#about">About</a>
+        <a href="#skills">Interests</a>
+        <a href="#facts">Fun Facts</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">🌙</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-left">
+      <div class="intro reveal">Hello — I'm a high school student exploring art, languages, and AI.</div>
+      <div class="title reveal" id="nameTitle">Malika — curious & creative</div>
+      <div class="subtitle reveal">Originally from Kyrgyzstan. Now learning and living in Astana. Passionate about design, photography, and how AI can help people learn.</div>
+
+      <div style="margin-top:18px" class="reveal">
+        <div class="cta-row">
+          <button class="btn" id="sayHiBtn">Say Hi to my AI Friend</button>
+          <button class="btn ghost" id="downloadResume" onclick="alert('Resume placeholder — add your resume file or link')">Resume</button>
+          <div style="margin-left:auto" class="badge">High School Student</div>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:22px">
+        <div class="muted">Quick facts:</div>
+        <div style="display:flex;gap:8px;margin-top:10px" class="chips">
+          <div class="chip">Kyrgyzstan</div>
+          <div class="chip">Astana</div>
+          <div class="chip">AI & Design</div>
+          <div class="chip">Photography</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="profile-card reveal" id="profileCard">
+      <div class="avatar-wrap" id="avatarWrap" title="Malika (AI portrait)">
+        <!-- AI-generated avatar placeholder (editable) -->
+        <img id="avatarImg" src="https://api.dicebear.com/6.x/adventurer/svg?seed=malika-asia" alt="AI generated portrait of Malika">
+      </div>
+
+      <div class="profile-meta">
+        <h4 id="metaName">Malika</h4>
+        <p class="muted" id="metaLoc">From Kyrgyzstan • Lives in Astana</p>
+
+        <div class="socials" style="margin-top:8px">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" id="igLink">
+            <!-- Instagram SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M16 11.37a4 4 0 1 1-7.9 1.7 4 4 0 0 1 7.9-1.7z"/><path d="M17.5 6.5h.01"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" id="ttLink">
+            <!-- TikTok SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18a4 4 0 0 0 4-4V6h3" /><path d="M9 18V6"/></svg>
+            TikTok
+          </a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" id="tgLink">
+            <!-- Telegram SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/></svg>
+            Telegram
+          </a>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- CARDS -->
+  <section class="cards" aria-labelledby="cardsTitle">
+    <article class="card reveal">
+      <h3>About Me</h3>
+      <p>Hi — I'm Malika, a high school student from Kyrgyzstan now in Astana. I love art, languages, photography, and learning how AI can make studying more fun.</p>
+    </article>
+
+    <article class="card reveal" id="skills">
+      <h3>Interests & Skills</h3>
+      <p class="muted">A few things I enjoy and practice:</p>
+      <div class="chips" style="margin-top:10px">
+        <div class="chip">Drawing & Painting</div>
+        <div class="chip">Photography</div>
+        <div class="chip">English & Russian</div>
+        <div class="chip">Creative Writing</div>
+        <div class="chip">Beginner Coding</div>
+        <div class="chip">AI explorations</div>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <h3>Fun Facts</h3>
+      <div class="facts-list" style="margin-top:10px">
+        <div><strong>🌍</strong> Kyrgyzstan is often called the “Land of Heavenly Mountains”.</div>
+        <div><strong>🎨</strong> I get inspired by landscapes and colors when I draw.</div>
+        <div><strong>🤖</strong> I love learning about AI and how it helps people learn faster.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="max-width:900px;margin:20px auto;padding:0 26px" class="reveal">
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <h3>Contact</h3>
+      <p class="muted">You can reach me at:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <a class="chip" href="mailto:malika@example.com" id="emailLink">malika@example.com</a>
+        <a class="chip" href="#" id="instagramShort">Instagram</a>
+        <a class="chip" href="#" id="tiktokShort">TikTok</a>
+      </div>
+      <div style="margin-top:8px" class="muted">Tip: click the avatar to regenerate an AI style portrait (placeholder).</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="muted">Made with ❤️ by Malika • © <span id="year"></span></div>
+  </footer>
+
+  <!-- AI Widget -->
+  <div class="ai-widget" id="aiWidget" role="dialog" aria-label="AI friend chat">
+    <div class="ai-top">
+      <img id="aiAvatar" src="https://api.dicebear.com/6.x/adventurer/svg?seed=ai-friend" alt="AI avatar">
+      <div style="flex:1">
+        <div style="font-weight:700">AI Friend</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.9)">Your friendly assistant</div>
+      </div>
+      <button id="aiClose" style="background:transparent;border:none;color:rgba(255,255,255,0.95);font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div class="ai-body" id="aiBody" aria-live="polite">
+      <div id="aiMessages">
+        <div class="ai-msg"><strong>AI:</strong> Hi! I'm your AI friend — ask me anything, or say "remember my name".</div>
+      </div>
+    </div>
+
+    <div class="ai-input">
+      <input id="aiInput" placeholder="Type a question or say hi..." aria-label="Message input"/>
+      <button id="aiSend" class="btn" style="padding:8px 12px;font-size:13px">Send</button>
+    </div>
+  </div>
+
+<script>
+  // ======================
+  // Basic utilities & setup
+  // ======================
+  const yearEl = document.getElementById('year'); yearEl.textContent = new Date().getFullYear();
+
+  // Theme toggle with persistence
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('site-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.setAttribute('data-theme', savedTheme);
+  themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', current);
+    localStorage.setItem('site-theme', current);
+    themeToggle.textContent = current === 'dark' ? '☀️' : '🌙';
+  });
+
+  // ======================
+  // Reveal on scroll
+  // ======================
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(r=>io.observe(r));
+
+  // ======================
+  // Avatar tilt effect & regenerate
+  // ======================
+  const avatarWrap = document.getElementById('avatarWrap');
+  const avatarImg = document.getElementById('avatarImg');
+  avatarWrap.addEventListener('mousemove', (ev)=>{
+    const rect = avatarWrap.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) / rect.width - 0.5;
+    const y = (ev.clientY - rect.top) / rect.height - 0.5;
+    avatarWrap.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${ -y*6 }deg) translateZ(8px)`;
+  });
+  avatarWrap.addEventListener('mouseleave', ()=> avatarWrap.style.transform = 'translateZ(0)');
+
+  // click avatar to "regenerate" a new AI-style avatar (uses placeholder dicebear)
+  avatarWrap.addEventListener('click', ()=>{
+    // generate a new random seed that leans asian/kawaii style
+    const seeds = [
+      'malika-asia','serene-lily','soft-sun-21','violet-smile','asia-sakura','malika-art','gentle-breeze'
+    ];
+    const seed = seeds[Math.floor(Math.random()*seeds.length)] + '-' + Math.floor(Math.random()*999);
+    avatarImg.src = `https://api.dicebear.com/6.x/adventurer/svg?seed=${encodeURIComponent(seed)}`;
+  });
+
+  // ======================
+  // AI Friend logic (simple, local)
+  // ======================
+  const aiWidget = document.getElementById('aiWidget');
+  const aiBody = document.getElementById('aiBody');
+  const aiMessages = document.getElementById('aiMessages');
+  const aiInput = document.getElementById('aiInput');
+  const aiSend = document.getElementById('aiSend');
+  const aiClose = document.getElementById('aiClose');
+
+  // open/close behavior
+  document.getElementById('sayHiBtn').addEventListener('click', ()=> {
+    aiWidget.style.transform = 'translateY(0)'; aiInput.focus();
+    // greet & scroll
+    appendAIMessage("Hey! I'm ready to chat — what's your name or what would you like to ask?");
+  });
+  aiClose.addEventListener('click', ()=> aiWidget.style.transform = 'translateY(18px)');
+
+  // persistent memory: remember user's name
+  const memory = {
+    name: localStorage.getItem('malika_name') || null
+  };
+
+  function appendUserMessage(txt){
+    const d = document.createElement('div'); d.className='ai-msg'; d.innerHTML = `<strong>You:</strong> ${escapeHtml(txt)}`;
+    aiMessages.appendChild(d); aiBody.scrollTop = aiBody.scrollHeight;
+  }
+  function appendAIMessage(txt){
+    const d = document.createElement('div'); d.className='ai-msg'; d.innerHTML = `<strong>AI:</strong> ${escapeHtml(txt)}`;
+    aiMessages.appendChild(d);
+    aiBody.scrollTop = aiBody.scrollHeight;
+  }
+
+  function typingThenRespond(response, delay=700){
+    // show typing indicator
+    const t = document.createElement('div'); t.className='ai-msg'; t.innerHTML = `<strong>AI:</strong> <em>typing...</em>`;
+    aiMessages.appendChild(t); aiBody.scrollTop = aiBody.scrollHeight;
+    setTimeout(()=> {
+      t.remove();
+      appendAIMessage(response);
+    }, delay + Math.random()*500);
+  }
+
+  function escapeHtml(unsafe){
+    return unsafe.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  aiSend.addEventListener('click', sendAIMessage);
+  aiInput.addEventListener('keypress', (e)=> { if(e.key === 'Enter') sendAIMessage(); });
+
+  function sendAIMessage(){
+    const txt = aiInput.value.trim(); if(!txt) return;
+    appendUserMessage(txt);
+    aiInput.value='';
+
+    const lower = txt.toLowerCase();
+
+    // commands
+    if(lower.startsWith('remember my name is ') || lower.startsWith('my name is ')){
+      // extract name
+      const name = txt.split(' ').slice(-1)[0];
+      memory.name = name;
+      localStorage.setItem('malika_name', name);
+      typingThenRespond(`Nice to meet you, ${name}! I'll remember your name for this browser.`);
+      // also update UI
+      document.getElementById('metaName').textContent = name;
+      document.getElementById('nameTitle').textContent = `${name} — curious & creative`;
+      return;
+    }
+
+    if(lower.includes('what is my name') || lower.includes('do you remember my name')){
+      if(memory.name) typingThenRespond(`Yes — your name is ${memory.name}. Cute name 🌸`);
+      else typingThenRespond("I don't know your name yet — tell me: 'My name is ...' and I'll remember.");
+      return;
+    }
+
+    // small talk & knowledge
+    if(lower.includes('hello') || lower.includes('hi')) { typingThenRespond("Hello! How's your day? 😊"); return; }
+    if(lower.includes('kyrgyzstan')) { typingThenRespond("Kyrgyzstan has beautiful mountains and lakes — a very inspiring place!"); return; }
+    if(lower.includes('astana')) { typingThenRespond("Astana is a modern capital — exciting to live there!"); return; }
+    if(lower.includes('ai') || lower.includes('artificial intelligence')) { typingThenRespond("AI is an amazing tool — I can help with ideas, short explanations, and friendly chats."); return; }
+    if(lower.includes('photo') || lower.includes('avatar') || lower.includes('picture')) { typingThenRespond("You can click your avatar to regenerate a new AI-style portrait. Try it!"); return; }
+    if(lower.includes('bye') || lower.includes('goodbye')) { typingThenRespond("Goodbye! Come back anytime — I'll be here 😊"); return; }
+
+    // fallback: simple helpful answer
+    typingThenRespond("That's interesting — tell me more, or ask me to 'remember my name' or 'what do you know about Kyrgyzstan'!");
+  }
+
+  // close widget when clicking outside (small UX)
+  document.addEventListener('click', (e)=> {
+    if(!aiWidget.contains(e.target) && !document.getElementById('sayHiBtn').contains(e.target)){
+      aiWidget.style.transform = 'translateY(18px)';
+    }
+  });
+
+  // small parallax on mouse move for hero card
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('mousemove', (ev)=>{
+    const rect = hero.getBoundingClientRect();
+    const x = (ev.clientX - rect.left)/rect.width - 0.5;
+    const y = (ev.clientY - rect.top)/rect.height - 0.5;
+    const card = document.getElementById('profileCard');
+    card.style.transform = `translateZ(0) rotateY(${x*6}deg) rotateX(${ -y*3 }deg)`;
+  });
+  hero.addEventListener('mouseleave', ()=> document.getElementById('profileCard').style.transform = 'translateZ(0)');
+
+  // change social links (placeholder) — you can replace with real URLs
+  document.getElementById('igLink').href = 'https://instagram.com/malika_official';
+  document.getElementById('ttLink').href = 'https://www.tiktok.com/@malika_official';
+  document.getElementById('tgLink').href = 'https://t.me/malika';
+
+  // small accessibility: focus AI input when pressing "/" key
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === '/') { e.preventDefault(); aiInput.focus(); }
+  });
+
+  // load stored name into UI if exists
+  const storedName = localStorage.getItem('malika_name');
+  if(storedName){
+    document.getElementById('metaName').textContent = storedName;
+    document.getElementById('nameTitle').textContent = `${storedName} — curious & creative`;
+  }
+
+  // small animation: pulse CTA button
+  setInterval(()=> {
+    const b = document.getElementById('sayHiBtn');
+    b.animate([{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}], {duration:2500,iterations:1});
+  }, 4000);
+
+  // mobile friendly: ensure AI widget is visible on small screens, allow drag
+  let drag = false, startY=0, startX=0, startTop=0, startLeft=0;
+  aiWidget.addEventListener('touchstart', (e)=> {
+    drag=true; startY=e.touches[0].clientY; startX=e.touches[0].clientX;
+  });
+  aiWidget.addEventListener('touchend', ()=> drag=false);
+
+  // Prevent accidental form submit on Enter if input empty
+  aiInput.addEventListener('keydown', (e)=> { if(e.key === 'Enter' && aiInput.value.trim()==='') e.preventDefault(); });
+
+  // small helper: generate a subtle animated gradient on load for header title
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const t = document.getElementById('nameTitle');
+    t.animate([{filter:'blur(6px)',opacity:0},{filter:'blur(0px)',opacity:1}],{duration:800,easing:'ease-out'});
+  });
+
+</script>
+</body>
+</html>
